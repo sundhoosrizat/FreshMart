@@ -66,7 +66,6 @@ public class DeliveryOrder {
 
     public void subscribe(OrderObserver observer) {
         if (observers.add(observer)) {
-            // A new subscriber receives the order's current status immediately.
             observer.onOrderStatusChanged(orderId, state);
         }
     }
@@ -84,7 +83,6 @@ public class DeliveryOrder {
     }
 
     public void cancel() {
-        // The current state decides whether cancellation is allowed.
         OrderState nextState = state.cancel();
         Map<Product, Integer> restoredQuantities = new LinkedHashMap<>();
 
@@ -109,7 +107,6 @@ public class DeliveryOrder {
             entry.getKey().setStockQuantity(entry.getValue());
         }
 
-        // Notify the customer after stock has been restored.
         changeState(nextState);
     }
 
