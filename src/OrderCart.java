@@ -45,8 +45,7 @@ public class OrderCart {
     }
 
     private void addItem(Scanner input, ArrayList<Product> inventory) {
-        System.out.print("Enter product ID: ");
-        String id = input.nextLine().trim();
+        String id = Main.prompt(input, "Enter product ID");
         Product product = Main.findProductById(inventory, id);
 
         if (product == null) {
@@ -54,9 +53,10 @@ public class OrderCart {
             return;
         }
 
-        if (!"In Stock".equals(product.getStockStatus())) {
+        String stockStatus = product.getStockStatus();
+        if (!"In Stock".equals(stockStatus)) {
             System.out.println("This product cannot be added.");
-            System.out.println("Stock Status - " + product.getStockStatus());
+            System.out.println("Stock Status - " + stockStatus);
             return;
         }
 
@@ -127,8 +127,7 @@ public class OrderCart {
             return false;
         }
 
-        System.out.print("Enter registered NIC: ");
-        String nic = input.nextLine().trim().toUpperCase(Locale.ROOT);
+        String nic = Main.prompt(input, "Enter registered NIC").toUpperCase(Locale.ROOT);
         Customer customer = customersByNic.get(nic);
 
         if (customer == null) {

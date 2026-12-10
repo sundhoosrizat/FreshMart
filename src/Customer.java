@@ -35,11 +35,11 @@ public class Customer implements OrderObserver {
     }
 
     @Override
-    public void onOrderStatusChanged(String orderId, OrderState state) {
+    public void onOrderStatusChanged(String orderId, OrderState currentState) {
         System.out.println();
         System.out.println("Customer Notification - " + fullName);
         System.out.println("Order ID - " + orderId);
-        System.out.println("Status - " + state.getDisplayName());
+        System.out.println("Status - " + currentState.getDisplayName());
         System.out.println();
     }
 }

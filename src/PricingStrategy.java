@@ -15,7 +15,7 @@ public interface PricingStrategy {
     default BigDecimal calculateDiscount(BigDecimal orderProductTotal,
                                          BigDecimal categorySubtotal) {
         if (orderProductTotal.compareTo(DISCOUNT_THRESHOLD) <= 0) {
-            return new BigDecimal("0.00");
+            return BigDecimal.ZERO.setScale(2);
         }
 
         return categorySubtotal.multiply(getDiscountRate())

@@ -73,10 +73,10 @@ public class Invoice {
 
         for (Map.Entry<Category, BigDecimal> entry : categorySubtotals.entrySet()) {
             PricingStrategy pricing = entry.getKey();
-            BigDecimal subtotal = entry.getValue();
+            BigDecimal categorySubtotal = entry.getValue();
 
-            BigDecimal discount = pricing.calculateDiscount(productTotal, subtotal);
-            BigDecimal taxableAmount = subtotal.subtract(discount);
+            BigDecimal discount = pricing.calculateDiscount(productTotal, categorySubtotal);
+            BigDecimal taxableAmount = categorySubtotal.subtract(discount);
 
             totalDiscount = totalDiscount.add(discount);
             totalDeliveryFee = totalDeliveryFee.add(pricing.getDeliveryFee());

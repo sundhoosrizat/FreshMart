@@ -1,4 +1,5 @@
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 public class Product {
     private static final int LOW_STOCK_LIMIT = 5;
@@ -52,7 +53,7 @@ public class Product {
         if (unitPrice == null || unitPrice.signum() <= 0) {
             throw new IllegalArgumentException("Unit price must be above zero.");
         }
-        this.unitPrice = unitPrice.setScale(2);
+        this.unitPrice = unitPrice.setScale(2, RoundingMode.UNNECESSARY);
     }
 
     public int getStockQuantity() {

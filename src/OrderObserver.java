@@ -1,3 +1,4 @@
+@FunctionalInterface
 public interface OrderObserver {
-    void onOrderStatusChanged(String orderId, OrderState state);
+    void onOrderStatusChanged(String orderId, OrderState currentState);
 }

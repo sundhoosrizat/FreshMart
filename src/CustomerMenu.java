@@ -315,8 +315,7 @@ public class CustomerMenu {
 
     private String readRequired(Scanner input, String fieldName) {
         while (true) {
-            System.out.print(fieldName + ": ");
-            String value = input.nextLine().trim();
+            String value = Main.prompt(input, fieldName);
 
             if (!value.isBlank()) {
                 return value;

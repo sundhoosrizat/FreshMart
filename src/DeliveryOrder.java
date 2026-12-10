@@ -205,12 +205,13 @@ public class DeliveryOrder {
 
             for (Map.Entry<Category, BigDecimal> entry : subtotals.entrySet()) {
                 Category category = entry.getKey();
+                BigDecimal subtotal = entry.getValue();
                 BigDecimal minimum = minimumFor(category);
 
-                if (entry.getValue().compareTo(minimum) < 0) {
+                if (subtotal.compareTo(minimum) < 0) {
                     throw new IllegalArgumentException(
                             category.getDisplayName() + " subtotal is LKR "
-                                    + entry.getValue().toPlainString()
+                                    + subtotal.toPlainString()
                                     + ". Minimum required is LKR "
                                     + minimum.toPlainString() + "."
                     );

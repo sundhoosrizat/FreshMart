@@ -158,7 +158,8 @@ public class Main {
             if (priceText.matches("[0-9]+(\\.[0-9]{1,2})?")) {
                 BigDecimal price = new BigDecimal(priceText);
                 if (price.signum() > 0) {
-                    return price.setScale(2, RoundingMode.UNNECESSARY);                }
+                    return price.setScale(2, RoundingMode.UNNECESSARY);
+                }
             }
 
             System.out.println("Enter a price above zero with up to 2 decimal places.");
